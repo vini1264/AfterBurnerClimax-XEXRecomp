@@ -1,0 +1,90 @@
+# Recompiler input for default.xex, written by xex_symbols
+
+[xex]
+path = "assets/default.xex"
+title = 0x58410A06
+entry = 0x8242F5F8
+xdk = 9328
+out = "generated/game"
+partitions = 32
+title_name = "After Burner Climax"  # shown in the window and message boxes
+library = "AfterBurnerClimax.dll"  # <exe>.dll, which the executable delay loads
+
+# extra entry points
+[functions]
+
+# functions the host replaces or calls by name, 0 where the image has none
+[symbols]
+Bink_Goto                                = 0  # not found
+Bink_NextFrame                           = 0  # not found
+Bink_Wait                                = 0  # not found
+Crt_LongJmp                              = 0x824E2AA0
+Crt_SetJmp                               = 0x824E2DC0
+D3D_CreateHardwareThreads                = 0x8225DA90
+D3D_FenceAsyncCommandBuffers             = 0  # not found
+D3D_InitializeEngines                    = 0  # not found
+D3D_InterruptHandler                     = 0x82253128
+D3D_MakeSpace                            = 0x822544B8
+D3D_SetDefaultRegisters                  = 0  # not found
+D3D_SubmitIndirect                       = 0  # not found
+D3D_WaitForGpu                           = 0x82249DF0
+D3DAsyncCommandBufferCall_FixupAndSignal = 0  # not found
+D3DAsyncCommandBufferCall_Reset          = 0  # not found
+D3DCommandBuffer_CreateClone             = 0x82248D18
+D3DDevice_AsyncResourceLock              = 0  # not found
+D3DDevice_AsyncResourceUnlock            = 0  # not found
+D3DDevice_BeginCommandBuffer             = 0x82248DB0
+D3DDevice_BeginIndexedVertices           = 0  # not found
+D3DDevice_BeginTiling                    = 0x8224DC78
+D3DDevice_BeginVertices                  = 0  # not found
+D3DDevice_ClearF                         = 0x8224D7A0
+D3DDevice_CreatePixelShader              = 0x82244EC8
+D3DDevice_CreateVertexShader             = 0x822450B0
+D3DDevice_DrawIndexedTessellatedVertices = 0  # not found
+D3DDevice_DrawIndexedVertices            = 0x82241320
+D3DDevice_DrawIndexedVerticesUP          = 0  # not found
+D3DDevice_DrawTessellatedVertices        = 0  # not found
+D3DDevice_DrawVertices                   = 0x82240F30
+D3DDevice_DrawVerticesUP                 = 0  # not found
+D3DDevice_EndTiling                      = 0x8224DFE8
+D3DDevice_GetGammaRamp                   = 0  # not found
+D3DDevice_GpuBeginShaderConstantF4       = 0x8224A530  # writes into the ring
+D3DDevice_GpuSetColorMask                = 0x8224A5B8  # register 0x2104 into the ring
+D3DDevice_GpuLoadShaderConstantF4        = 0  # not found
+D3DDevice_InsertAsyncCommandBufferCall   = 0  # not found
+D3DDevice_InsertCallback                 = 0x822547D8
+D3DDevice_QueryBufferSpace               = 0  # not found
+D3DDevice_Resolve                        = 0x8224EC70
+D3DDevice_RunCommandBuffer               = 0x822496E0
+D3DDevice_SetCommandBufferPredication    = 0x82248518
+D3DDevice_SetGammaRamp                   = 0x8223EDA8
+D3DDevice_SetPredication                 = 0x8224DB08
+D3DDevice_SetViewport                    = 0x8223F300
+D3DDevice_Swap                           = 0x82252730
+D3DQuery_GetData                         = 0  # not found
+D3DQuery_Issue                           = 0  # not found
+D3DTexture_LockRect                      = 0x8224C0B8
+D3DTexture_LockRectFace                  = 0  # not found
+D3DTexture_UnlockLevels                  = 0  # not found
+D3DTexture_UnlockRect                    = 0x8224A760
+D3DXLoadSurfaceFromSurface               = 0  # not found
+DeleteFiber                              = 0  # not found
+SwitchToFiber                            = 0  # not found
+XAudio2Create                            = 0x82441D10
+XLaunchNewImage                          = 0x8242EB18
+Xma_LatchContextArray                    = 0  # not found
+XMAPlaybackConsumeDecodedData            = 0  # not found
+XMAPlaybackCreateContexts                = 0  # not found
+XMAPlaybackFlushData                     = 0  # not found
+XMAPlaybackIsIdle                        = 0  # not found
+XMAPlaybackQueryAvailableData            = 0  # not found
+XMAPlaybackQueryModifyLockObtained       = 0  # not found
+XMAPlaybackQueryReadyForMoreData         = 0  # not found
+XMAPlaybackReleaseContexts               = 0  # not found
+XMAPlaybackRequestModifyLock             = 0  # not found
+XMAPlaybackResumePlayback                = 0  # not found
+XMAPlaybackSetDecodePosition             = 0  # not found
+XMAPlaybackSubmitData                    = 0  # not found
+XMAPlaybackWaitUntilModifyLockObtained   = 0  # not found
+
+[data]
