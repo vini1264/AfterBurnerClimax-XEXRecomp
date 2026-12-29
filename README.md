@@ -12,6 +12,8 @@ This port was created using the [Xbox 360 XEX Recomp](https://github.com/TGP482/
 - Put your game files in the `assets` folder. This can be the XBLA pack, or the extracted data files.
 - Run `AfterBurnerClimax.exe`. The first start compiles the game's code for your PC, this only happens once.
 - Recomp settings can be adjusted through the Settings overlay, which is opened with F10, or Back and Start together on a controller. Display, Graphics, General, Mouse and Keyboard are also in the game's main menu, under Recomp Settings.
+<img width="1280" height="720" alt="image" src="https://github.com/user-attachments/assets/912ce8be-a95c-4108-a935-0d07d09b4f5d" />
+
 
 ## Features
 
