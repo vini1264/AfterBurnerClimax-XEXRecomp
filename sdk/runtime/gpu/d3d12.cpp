@@ -1988,7 +1988,10 @@ ComPtr<ID3D12Resource> D3D12Backend::PlaceTarget(const D3D12_RESOURCE_DESC& d, D
                                                  const D3D12_CLEAR_VALUE* clear) {
     constexpr uint64_t kHeapBytes = 64ull << 20;
     constexpr uint64_t kPerHeap = 4;  // at least, of the target it is made for
-    uint64_t bytes = std::max(kHeapBytes, dev_->GetResourceAllocationInfo(0, 1, &d).SizeInBytes * kPerHeap);
+    uint64_t bytes = 0;  // PlaceIn: no less than the target
+    if (!app::kGame.small_target_heaps) {
+        bytes = std::max(kHeapBytes, dev_->GetResourceAllocationInfo(0, 1, &d).SizeInBytes * kPerHeap);
+    }
     return PlaceIn(target_heaps_, D3D12_HEAP_FLAG_ALLOW_ONLY_RT_DS_TEXTURES, bytes, d, state, clear);
 }
 

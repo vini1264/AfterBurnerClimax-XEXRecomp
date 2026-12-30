@@ -319,7 +319,7 @@ struct Alloc {
 };
 
 // Fenced draws read guest memory the title leaves alone until a fence past them passes, so what a fenced draw
-// uploaded is used again by later ones until a fence passes or the ring starts over (an epoch)
+// uploaded is used again by later ones until a fence passes, the frame ends or the ring starts over (an epoch)
 constexpr size_t kKeptUploads = 4096;  // a power of two
 
 struct KeptVertices {

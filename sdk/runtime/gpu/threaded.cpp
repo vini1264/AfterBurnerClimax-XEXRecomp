@@ -99,6 +99,7 @@ struct Command {
     Rect rect{};
     bool has_rect = false;
     uint32_t front[6] = {};
+    float aspect = 0.0f;   // Present: app::FrameAspect as it was drawn
     bool capture = false;  // Present: the renderer saves the frame after it
     uint32_t query = 0;
     uint64_t ended = 0;  // Poll: the EndQuery it asks about
@@ -508,6 +509,7 @@ public:
         if (g_calls) FinishCalls(front);
         std::unique_ptr<Command> c = New(Op::Present);
         std::memcpy(c->front, front, sizeof(c->front));
+        c->aspect = app::FrameAspect();
         c->capture = capture;
         // the renderer numbers its frames from its start
         if (capture) g_calls.Open(call_dir_ = CaptureFolder(queued_presents_ - renderer_first_));
@@ -879,6 +881,7 @@ private:
             case Op::Copy: inner_->Copy(c.copy); break;
             case Op::Present:
                 if (c.capture) g_capture = true;
+                app::t_frame_aspect = c.aspect;
                 inner_->Present(c.front);
                 if (c.capture) g_capture = false;  // a renderer without a capture leaves it
                 AnswerEnded();

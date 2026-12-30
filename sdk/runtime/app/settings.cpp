@@ -279,6 +279,7 @@ bool Widescreen() {
 }
 
 float FrameAspect() {
+    if (t_frame_aspect) return t_frame_aspect;
     if (kGame.frame_aspect) return kGame.frame_aspect();
     return Widescreen() ? 16.0f / 9.0f : 4.0f / 3.0f;
 }
@@ -308,6 +309,8 @@ Mode CachedOutput() {
 float RenderScale(uint32_t guest_height) {
     float h = CachedOutput().height * Get().render_percent / 100.0f;
     if (!guest_height) return 1.0f;
+    // a wider shape is stretched from the console's, which then needs the pixels of its width
+    if (kGame.widest_aspect && Widescreen()) h *= std::max(kGame.widest_aspect() * 9.0f / 16.0f, 1.0f);
     float scale = std::max(h / guest_height, 0.1f);
     // rounded up, a target would gain a row nothing draws
     return scale * guest_height > h ? std::nextafter(scale, 0.0f) : scale;
