@@ -67,7 +67,6 @@ const app::GameInfo app::kGame = {
     .font = nullptr,                      // reads a .ttf from the game's files for the F10 panel
     .picture_font = nullptr,              // or its letters as a picture
     .compiler_colours = {},               // first start compiler window, 0xFFRRGGBB as the F10 menu; 0 the default
-    .shader_files = {"media\\x360\\shader_hlsl.farc"},  // the console's shaders in it are built ahead
     .title_frame_rate = true,             // 60 fps is its own; the SDK's test for more froze the game for 0.2 s
     .keyboard = true,                     // src feeds it the keyboard and mouse, INPUT DEVICES offers them
 };
